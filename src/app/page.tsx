@@ -1,65 +1,113 @@
-import Image from "next/image";
+"use client";
+
+import Hero from "@/components/Hero";
+import ProjectCard from "@/components/ProjectCard";
+import Sidebar from "@/components/Sidebar";
+import { useState } from "react";
 
 export default function Home() {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  const projects = [
+    {
+      title: "AquaFlow",
+      description: "A smart water management system that helps users track and optimize their water consumption with real-time analytics.",
+      year: "2023",
+      category: "Case Study",
+    },
+    {
+      title: "Snackify",
+      description: "A healthy snack subscription service that curates personalized snack boxes based on your dietary preferences",
+      year: "2023",
+      category: "Case Study",
+    },
+    {
+      title: "TaskMaster Pro",
+      description: "Enterprise project management tool with AI-powered task prioritization and team collaboration features.",
+      year: "2024",
+      category: "SaaS Platform",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <>
+      <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />
+      <main
+        className="transition-all duration-300 p-4"
+        style={{
+          marginLeft: isCollapsed ? '96px' : '320px'
+        }}
+      >
+        <div className="rounded-3xl bg-[#171717] min-h-[calc(100vh-2rem)] overflow-visible">
+          {/* Hero Section */}
+          <Hero />
+
+        {/* Projects Section */}
+        <section className="px-8 py-20 max-w-7xl mx-auto">
+          <div className="mb-12">
+            <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
+            <p className="text-gray-400 text-lg">
+              Recent MVPs and SaaS solutions I've built for clients and personal projects.
+            </p>
+          </div>
+
+          {/* Featured Project Card - Full Width */}
+          <div className="mb-12">
+            <ProjectCard
+              title="Featured Project"
+              description="A comprehensive project showcasing the best of my work with cutting-edge technologies and innovative solutions."
+              year="2024"
+              category="Featured Work"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Two Column Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {projects.map((project, index) => (
+              <ProjectCard key={index} {...project} />
+            ))}
+          </div>
+        </section>
+
+        {/* Little About Me Section */}
+        <section className="px-8 py-20 max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-12 items-center">
+            {/* Image Box */}
+            <div className="w-full md:w-1/2 aspect-square bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg overflow-hidden">
+              <div className="w-full h-full flex items-center justify-center">
+                <span className="text-6xl font-bold text-gray-700">Image</span>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="w-full md:w-1/2">
+              <div
+                className="h-px w-48 mb-8"
+                style={{
+                  backgroundImage: 'repeating-linear-gradient(to right, transparent, transparent 5px, #4b5563 5px, #4b5563 10px)',
+                  backgroundSize: '20px 1px',
+                  animation: 'moveDots 1s linear infinite'
+                }}
+              />
+
+              <h2 className="text-5xl font-bold mb-6">Results, not pixels</h2>
+
+              <p className="text-gray-400 text-lg leading-relaxed mb-8">
+                We're focused on diving into your problems and goals to find the most optimal way of execution. Our philosophy is based on "Why?" question which prevents our clients from getting a monkey job and unnecessary spendings.
+              </p>
+
+              <a
+                href="/about"
+                className="inline-flex items-center space-x-3 px-8 py-4 border border-gray-700 rounded-full hover:border-primary hover:text-primary transition-all"
+              >
+                <span>More about me</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </section>
         </div>
       </main>
-    </div>
+    </>
   );
 }
